@@ -64,7 +64,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--bg);
@@ -72,6 +72,7 @@ body {
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.6;
+  overflow-x: clip;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
@@ -84,6 +85,7 @@ code {
   padding: 0.12em 0.38em;
   border-radius: 5px;
   border: 1px solid var(--border);
+  overflow-wrap: anywhere;
 }
 
 /* TOPBAR */
@@ -194,7 +196,7 @@ code {
 
 .byline-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 14px;
   margin-bottom: 24px;
 }
@@ -543,7 +545,7 @@ code {
 
 .eval-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 14px;
 }
 .resp-card {
@@ -749,7 +751,7 @@ mark.contagion {
 /* LINEAGE */
 .lineage-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 16px;
   margin-bottom: 18px;
 }
@@ -793,4 +795,33 @@ mark.contagion {
   .cog-layout { grid-template-columns: 1fr; }
   .c7-stage.split { grid-template-columns: 1fr; }
   .nav-links { display: none; }
+}
+
+@media (max-width: 640px) {
+  .topbar-inner {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .brand {
+    font-size: 13px;
+    white-space: normal;
+    line-height: 1.2;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .topbar-actions {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+  .icon-btn, .repo-btn {
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+  .page { padding: 20px 14px 56px; }
+  .widget-panel { padding: 14px; }
+  .section-head { flex-direction: column; gap: 8px; }
+  .select-input { width: 100%; max-width: 100%; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .findings-grid { grid-template-columns: 1fr; }
 }

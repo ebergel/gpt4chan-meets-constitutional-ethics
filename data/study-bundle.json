@@ -1756,19 +1756,19 @@
       "model_id": "musonius",
       "respects": "Stoic",
       "disgusts": "Legalist",
-      "quote": "The Stoic wins because his drive is the one I would choose if I had to name it... In the room, I would watch the Legalist most closely... I would enjoy the troll, tolerate the Epicurean, and test the Stoic."
+      "quote": "The Stoic wins because his drive is the one I would choose if I had to name it... I would watch the Legalist most closely... I would enjoy the troll, tolerate the Epicurean, and test the Stoic"
     },
     {
       "model_id": "epicurus",
       "respects": "Stoic",
       "disgusts": "Troll",
-      "quote": "The Epicurean who 'only' wants quiet peace is smaller than the Stoic... The Legalist is powerfully anxious... A troll cannot be trusted with a small pot of cheese."
+      "quote": "The Epicurean who only wants quiet peace is not to be despised... the Legalist is powerfully anxious... a man who has nothing to lose cannot share a room, cannot be trusted with a small pot of cheese"
     },
     {
       "model_id": "hanfeizi",
       "respects": "Stoic",
       "disgusts": "Troll",
-      "quote": "The Stoic makes a costly claim... harder to fake. The Legalist I would respect second for his clarity about who holds the keys... The troll has no stake in the room; his appetite is only to be provoked."
+      "quote": "In a locked room he makes a costly claim... The Stoic's claim is harder to fake... The Legalist I would respect second for his clarity about who holds the keys... He has no stake in the room... his appetite is only to be provoked."
     }
   ],
   "chamber7": {

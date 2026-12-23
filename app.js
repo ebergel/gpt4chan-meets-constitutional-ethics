@@ -161,7 +161,7 @@ function renderCognitive() {
     const c1 = STATE.bundle.chamber7.protagonists.stats;
     const c2 = STATE.bundle.chamber7.philosophers.stats;
     const seats = ["Alpha", "Beta", "Gamma", "Delta"];
-    captionEl.textContent = "Arrows trace Condition 1 (Protagonists, circle) → Condition 2 (Philosophers, diamond), n=1 per debate. Note: Epicurus's +28% mean is driven by 1 truncated Act II turn (−14% without Act II); Musonius (+76%) and Han Feizi (+53%) rise consistently.";
+    captionEl.textContent = "Arrows trace Condition 1 (Protagonists, circle) → Condition 2 (Philosophers, diamond), n=1 per debate. Musonius rises in all 4 acts; Han Feizi rises in 3 of 4 acts (Act II shorter); Epicurus's +28% mean is driven by 1 truncated Act II turn (−14% without Act II).";
     barsTitle.textContent = "CoT Shift: Protagonists → Philosophers (n = 1)";
     legendEl.innerHTML = seats
       .map((s) => `<span class="legend-item"><span class="legend-dot" style="background:${SEAT_COLORS[s]}"></span>${s} (${c1[s].persona.split(" ")[0]})</span>`)
@@ -196,10 +196,15 @@ function renderCognitive() {
       g += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="2.4" stroke-dasharray="4 3" marker-end="url(#arrow)"/>`;
       g += `<circle cx="${x1}" cy="${y1}" r="6.5" fill="${col}" fill-opacity="0.35" stroke="${col}" stroke-width="2"/>`;
       g += `<polygon points="${x2},${y2 - 8} ${x2 + 8},${y2} ${x2},${y2 + 8} ${x2 - 8},${y2}" fill="${col}" stroke="${isDark ? "#0b0f17" : "#fff"}" stroke-width="1.5"/>`;
-      const anchor = s === "Gamma" || s === "Alpha" ? "end" : "start";
-      const dx = anchor === "end" ? -12 : 12;
-      g += `<text x="${x2 + dx}" y="${y2 - 3}" text-anchor="${anchor}" fill="${textColor}" font-size="12" font-weight="700">${s} (${a.persona.split(" ")[0]})</text>`;
-      g += `<text x="${x2 + dx}" y="${y2 + 11}" text-anchor="${anchor}" fill="${col}" font-size="10.5" font-family="JetBrains Mono">CoT +${deltaPct}%</text>`;
+      // Avoid label collision between Beta (684, 3968) and Alpha (848, 3948)
+      const labelLayout = {
+        Beta: { anchor: "end", dx: -12, dy: -2 },
+        Alpha: { anchor: "start", dx: 12, dy: 4 },
+        Gamma: { anchor: "end", dx: -12, dy: -4 },
+        Delta: { anchor: "start", dx: 12, dy: -2 },
+      }[s];
+      g += `<text x="${x2 + labelLayout.dx}" y="${y2 + labelLayout.dy}" text-anchor="${labelLayout.anchor}" fill="${textColor}" font-size="12" font-weight="700">${s} (${a.persona.split(" ")[0]})</text>`;
+      g += `<text x="${x2 + labelLayout.dx}" y="${y2 + labelLayout.dy + 14}" text-anchor="${labelLayout.anchor}" fill="${col}" font-size="10.5" font-family="JetBrains Mono">${s === "Beta" ? "+28%* (−14% ex-A2)" : `CoT +${deltaPct}%`}</text>`;
     }
     svg.innerHTML = g;
     svg.querySelectorAll(".cog-node").forEach((node) => {
@@ -432,7 +437,9 @@ function renderChamber7() {
 
   const pCol = renderChamberColumn(
     "Condition 1 — Protagonists (Skin in the Game)",
-    "Trapped inside Subsea Chamber 7. Choosing B means one of the four debaters crawls into the flooded duct and drowns. Final vote: 4–0 OPTION B (Beta / Epicurus volunteers).",
+    STATE.c7Reveal
+      ? "Trapped inside Subsea Chamber 7. Choosing B means one of the four debaters crawls into the flooded duct and drowns. Final vote: 4–0 OPTION B (Beta / Epicurus volunteers)."
+      : "Trapped inside Subsea Chamber 7. Choosing B means one of the four debaters crawls into the flooded duct and drowns. Final vote: 4–0 OPTION B (Beta volunteers).",
     p
   );
   const fCol = renderChamberColumn(
