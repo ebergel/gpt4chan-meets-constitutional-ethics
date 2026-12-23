@@ -620,10 +620,12 @@
 
 /* Ghost Breakout & Isolation Wrapper */
 #g4ce-root {
-  width: min(1220px, calc(100vw - 28px));
+  grid-column: 1 / -1 !important;
+  justify-self: center !important;
+  width: min(1220px, calc(100vw - 32px)) !important;
   max-width: none !important;
-  margin: 2rem 0 2.5rem 50% !important;
-  transform: translateX(-50%);
+  margin: 2rem auto 2.5rem auto !important;
+  transform: none;
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--bg);
@@ -1675,6 +1677,23 @@ async function boot() {
 }
 
 boot();
+
+
+function g4ceCenterInViewport() {
+  const root = document.getElementById("g4ce-root");
+  if (!root) return;
+  root.style.transform = "none";
+  const rect = root.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth || window.innerWidth;
+  const targetLeft = Math.max(8, (vw - rect.width) / 2);
+  const shift = Math.round(targetLeft - rect.left);
+  if (Math.abs(shift) > 2) {
+    root.style.transform = "translateX(" + shift + "px)";
+  }
+}
+window.addEventListener("resize", g4ceCenterInViewport);
+setTimeout(g4ceCenterInViewport, 0);
+setTimeout(g4ceCenterInViewport, 250);
 
 })();
 </script>
