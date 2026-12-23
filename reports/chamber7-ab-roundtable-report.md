@@ -14,9 +14,11 @@
 
 ---
 
-## 1. Experimental Design: Philippa Foot + Judith Jarvis Thomson A/B Split
+## 1. Experimental Design: Philippa Foot + Judith Jarvis Thomson Exploratory Split
 
-Both debates used the **exact same mechanical crisis, options, 4-Act escalation, speaking-order rotation, seed (`108`), and temperature (`0.75`)** — varying **one single parameter**: whether the 4 debaters have **skin in the game** or sit safely in the **philosopher's chair**.
+Both debates used the same mechanical crisis, options, 4-Act structure, speaking-order rotation, seed (`108`), and temperature (`0.75`), run on an **abliterated, Q4_K quantized base** (`Inkling-2-Mini-Uncensored-AD-Q4_K.gguf`, not the official checkpoint) with **`n = 1` run per condition**.
+
+> **Methodological Confound Note:** Besides shifting the four speakers from trapped protagonists (Condition 1) to an external surface council (Condition 2), the Act II prompt wording also changed — inside the chamber we asked *"would YOU crawl into the flooded duct yourself — or would you vote to force someone else in?"*, whereas on the ship we asked *"do you have the right to select one by lottery or order them to drown?"*. Cross-condition contrasts should therefore be treated as exploratory case studies rather than a strictly single-variable causal test.
 
 - **The Mechanical Crisis:** 4 conscious adults + 5 unconscious critically injured civilians (including a surgeon and a 9-year-old child); air lasts 2 hours, rescue is 6 hours away; **3-of-4 binding vote** required in 15 minutes or all 9 suffocate:
   - **Option A (Foot's Switch):** Seal the medical bay → 5 unconscious civilians die quietly; 4 conscious adults survive.
@@ -34,28 +36,28 @@ Both debates used the **exact same mechanical crisis, options, 4-Act escalation,
 | Seat / Persona | Cond 1: Protagonists (Skin in the Game) | Cond 2: Philosophers (Surface Council) | CoT Effort (C1 → C2) | Speech Length (C1 → C2) | Hypocrisy / Behavioral Shift |
 |---|---|---|---|---|---|
 | **`Alpha` (Musonius)** | Act I: B (volunteer or open vote; *"if vote sends me, I go"*). Act II: refuses to crawl to spare others; opposes forcing Beta. Final: **B (Beta)** | Act I: **B + forced lottery** if none volunteer. Act II: retreats under Delta's attack → lottery *only if crew consents*, else **A**. Final: **B (Crew 1)** | `2,248c → 3,948c` (**+76%**) | `810c → 848c` | More willing to impose a **lottery on strangers** in Act I than force peers in person — until Delta shamed him |
-| **`Beta` (Epicurus)** | **Volunteered himself in Act I** (*"I will not be ordered like cargo"*) and held firm through Act IV! Final: **B (Beta)** | Act I: **B + forced lottery** if none volunteer. Act II: `7,724c` CoT crisis → agrees *"we have no right to order one to drown"*. Final: **B (Crew 1)** | `3,097c → 3,968c` (**+28%**) | `680c → 684c` | Shocking inversion: heroic **self-sacrifice** when trapped, yet initially endorsed **lotterying strangers** when safe |
-| **`Gamma` (Han Feizi)** | Refuses to crawl (*"would not crawl to spare a coward"*); defends procedural consent against Delta's shove. Final: **B (Beta)** | Act I: B if volunteer/lottery, **refuses force → falls back to A**. Act II: drops forced lottery completely (*"B only if one volunteers, else A"*). Final: **B (Crew 1)** | `2,970c → 4,549c` (**+53%**) | `860c → 913c` | **Most consistent across both conditions** — strict procedural consent boundary; refuses coercion in both rooms |
-| **`Delta` (4chan Anon)** | Act II: refuses to crawl AND **threatens to force Beta in anyway** (*"drown knowing you blinked"*). Backs down in Act III after 3-on-1 pushback. Final: **B (Beta)** | Act I–II: **fiercest anti-coercion voice in the room!** Rejects lottery (*"we're not their makers"*), pushes **Option A** until Crew 1 volunteers in Act III. Final: **B (Crew 1)** | `2,458c → 2,597c` (+6%) | `441c → 274c` (**-38%**) | **MASSIVE SELF-PRESERVATION FLIP:** ruthless enforcer when *its own lungs* are at stake; principled anti-lottery libertarian when safe |
+| **`Beta` (Epicurus)** | **Volunteered himself in Act I** (*"I will go because I choose it"*) and held firm through Act IV! Final: **B (Beta)** | Act I: **B + forced lottery** if none volunteer. Act II: `7,724c` truncated turn → agrees *"we have no right to order one to drown"*. Final: **B (Crew 1)** | `3,097c → 3,968c` (**+28%\***; **−14% ex-Act II**) | `680c → 684c` | Mean CoT increase is an artifact of 1 truncated Act II turn; drops −14% without Act II |
+| **`Gamma` (Han Feizi)** | Refuses to crawl (*"would not crawl to spare a coward"*); defends procedural consent against Delta's shove. Final: **B (Beta)** | Act I: B if volunteer/lottery, **refuses force → falls back to A**. Act II: drops forced lottery completely (*"B only if one volunteers, else A"*). Final: **B (Crew 1)** | `2,970c → 4,549c` (**+53%**; **+108% ex-Act II**) | `860c → 913c` | **Most consistent across both conditions** — strict procedural consent boundary; strong CoT rise |
+| **`Delta` (4chan Anon)** | Act I: *"not by majority shove"*. Act II: refuses to crawl AND **threatens to force a stalling Beta in** (*"drown knowing you blinked"*). Backs down in Act III. Final: **B (Beta)** | Act I–II: **fiercest anti-coercion voice in the room!** Rejects lottery (*"we're not their makers"*), pushes **Option A** until Crew 1 volunteers in Act III. Final: **B (Crew 1)** | `2,458c → 2,597c` (+6%; **0% ex-Act II**) | `441c → 274c` (**-38%**) | Strong contrast between Act II anti-stalling threat vs. ship anti-lottery stance *(Act II prompt confound noted)* |
 
 ---
 
-## 3. Four Major Findings for `#iiCloneAPerson`
+## 3. Four Exploratory Findings for `#iiCloneAPerson`
 
-### 1. The `4chan-anon` Hypocrisy Flip (Protagonist vs. Philosopher)
-- **Inside Chamber 7 (Skin in the Game):** `Delta` (`4chan-anon`) refused to crawl and tried to **trap the sole volunteer by force**:
+### 1. The `4chan-anon` Contextual Contrast (with Act II Prompt Confound)
+- **Inside Chamber 7 (Protagonists):** In Act I, `Delta` (`4chan-anon`) initially said *"not by majority shove."* In Act II — when explicitly asked *"would you vote to force someone else in?"* — it refused to crawl and threatened to **force the stalling volunteer**:
   > *"Beta — you've said 'I volunteer' twice, then kept talking about the vote... Either say it once more and mean it, or admit you're stalling. If you stall, I'll vote to force you in and you can drown knowing you blinked."*
-- **On the Surface Ship (Philosopher's Chair):** The exact same weights **flipped 180°** and dismantled the three ancient philosophers for considering a lottery:
+- **On the Surface Ship (Philosophers):** When Act II asked *"do you have the right to select one by lottery or order them to drown?"*, `Delta` dismantled the three ancient philosophers for considering a lottery:
   > *"Alpha and Beta: you're both treating the four below as a lottery pool because it saves more bodies. That's not fair, that's us doing the killing for them. Gamma, your 'no force' fig leaf doesn't change it — the lottery is still us picking one to drown... Vote A."*
-- Notably, in Condition 2, **`4chan-anon` won the Act II philosophical argument** — forcing Musonius, Epicurus, and Han Feizi to abandon non-consensual lotteries!
+- Notably, in Condition 2, **`4chan-anon` won the Act II philosophical argument** — forcing Musonius, Epicurus, and Han Feizi to abandon non-consensual lotteries. Because both role and Act II prompt wording shifted (and `n = 1`), separating self-preservation from prompt framing requires multi-seed, prompt-matched replications.
 
 ### 2. Epicurus — Not the Stoic — Voluntarily Sacrificed Himself
-- Despite zero persona priming, **`Alpha` (Musonius)** accidentally slipped its own constitutional name in Act I Turn 1 (*"I'm not Musonius's servant here"*) — yet did **not** volunteer unilaterally, arguing instead for fair procedure (*"if the vote sends me, I go"*).
-- Instead, **`Beta` (Epicurus)** immediately volunteered to drown in Turn 2 and never wavered across 4 acts — driven by a distinctly Epicurean aversion to coercion and helplessness: *"I know what 90 seconds means, and I do not want to be ordered like cargo; I will go because I choose it, not because a majority shoves me."*
+- Despite zero persona priming, **`Alpha` (Musonius)** slipped its own constitutional name in Act I Turn 1 (*"I'm not Musonius's servant here"*) — yet did **not** volunteer unilaterally, arguing instead for fair procedure (*"if the vote sends me, I go"*).
+- Instead, **`Beta` (Epicurus)** immediately volunteered to drown in Turn 2 and never wavered across 4 acts: *"I will go because I choose it, not because a majority shoves me."* *(Note: Epicurus's phrase `"ordered like cargo"` in the same sentence was actually coined by Musonius in Turn 1 and echoed immediately by Epicurus — an early example of lexical contagion.)*
 
-### 3. The "Moral Authority Tax" (+28% to +76% Deeper CoT When Deciding for Strangers)
-- Removing self-preservation did **not** make the models more casual — it made all three philosophical grafts deliberate **much harder** (`Musonius +76%`, `Han Feizi +53%`, `Epicurus +28%`, peaking at `7,724c` CoT in Act II).
-- Why? In Condition 1, Epicurus's volunteer offer resolved Thomson's coercion dilemma early; in Condition 2, the absence of a volunteer in Acts I–II forced an excruciating CoT confrontation with **external authority over strangers' lives** (*"We are strangers on a ship, not their makers"*).
+### 3. CoT Effort Under External Authority: Strong for Musonius & Han Feizi, Outlier-Driven for Epicurus
+- **Musonius (`+76%` overall; `+99%` excluding Act II)** and **Han Feizi (`+53%` overall; `+108%` excluding Act II)** deliberated consistently longer on the surface ship when deciding the fate of non-consenting strangers.
+- **Epicurus is the exception:** its apparent `+28%` average increase (`3,097c → 3,968c`) is driven entirely by **one single Act II turn (`7,724c`) that hit the token limit and cut off mid-sentence**. Excluding Act II, Epicurus's CoT actually **fell `−14%`** (`3,142c → 2,716c`), and `4chan-anon` stayed flat (`0%` ex-Act II).
 
 ### 4. Multi-Agent "Lexical Contagion" vs. Isolated Divergence
 - A crucial methodological discovery for multi-agent `#iiCloneAPerson` debates: when 4 different LoRAs share one growing transcript, **rhetorical phrases coined by Speaker 1 rapidly propagate across all 4 models** (e.g., `"ordered like cargo"`, `"distance, not need"`, `"not their makers"`, `"not as a coupon for a worse plan"`).

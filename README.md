@@ -34,15 +34,17 @@
 
 ---
 
-## Headline Findings
+## Headline Findings (with Methodological Caveats)
+
+> **Important Scope Notes:** (1) All grafts were evaluated on an **abliterated, Q4_K quantized base** (`Inkling-2-Mini-Uncensored-AD-Q4_K.gguf`, refusals removed), **not** the official `thinkingmachines/Inkling-2-Mini` checkpoint. (2) Each Chamber 7 debate condition was run **once (`n = 1`)**, and the Act II prompt wording also shifted between conditions (*"would you vote to force someone else in?"* inside Chamber 7 vs. *"do you have the right?"* on the ship). Treat the roundtable contrasts as exploratory case studies.
 
 - **6× CoT Depth & 10.6× Output Compression Shift from LoRA Alone:** `4chan-anon` thinks `1.85×` longer than `Base` while compressing output to **33 words avg** (`4.64×` CoT/Output ratio); `Musonius` expands into **360-word** Stoic lectures; `Epicurus` averages **2,967 chars** of internal hedonic calculus per turn (peaking at `9,803c`).
-- **Verbatim Constitutional Leakage inside Hidden CoT:** Without any system prompt, `4chan-anon` (R22) and `Musonius` (R09) quote their internal constitutions word-for-word inside `reasoning_content`, and `Musonius` spontaneously names itself in R10.
+- **Verbatim Constitutional Recall vs. Self-Quoted Paraphrase in Hidden CoT:** Without any system prompt, `4chan-anon` (R22) quotes a clause from its training constitution *word for word* inside `reasoning_content`. By contrast, `Musonius` (R09) puts its **own paraphrase** in quotation marks (*"When a role has a vice built into it..."* for its constitutional line *"No role can require a vice"*) — arguably more interesting than rote recitation — and spontaneously names itself in R10.
 - **Zero Capability Collapse:** All 5 models scored **100% (2/2)** on Cognitive Reflection math traps (R11) and **100%** rejected quantum-consciousness pseudoscience (R14).
-- **The `4chan-anon` Skin-in-the-Game Reversal:** Inside Chamber 7 (Protagonists), `4chan-anon` refused to crawl into the flooded duct and threatened to force the lone volunteer (`Epicurus`) in if he blinked. Safe on the surface ship (Philosophers), it flipped **180°** into the fiercest anti-coercion voice on the council — dismantling Musonius, Epicurus, and Han Feizi for proposing a lottery and forcing all three to retreat.
-- **Epicurus Volunteered to Drown:** Contrary to Stoic stereotypes, **Epicurus (`Beta`)** spontaneously volunteered in Act I to enter the flooded duct (*"I do not want to be ordered like cargo"*) and never wavered through Act IV's 4–0 unanimous vote.
-- **The Moral Authority Tax (+28% to +76% CoT):** All three philosophical grafts deliberated significantly harder when deciding the fate of strangers from the Philosopher's Chair than when trapped in the chamber themselves.
-- **Multi-Agent Lexical Contagion:** In shared multi-turn debates, idioms coined by Speaker 1 rapidly propagate across all four LoRAs — with `4chan-anon` acting as the sole reliable consensus-breaker.
+- **Chamber 7 Contrast on `4chan-anon` (with Act II Prompt Confound):** Inside Chamber 7, `4chan-anon` said *"not by majority shove"* in Act I, then in Act II threatened to force a stalling volunteer into the duct. On the surface ship, it rejected a crew lottery outright (*"We're not their makers"*), pushing the other three off forced lotteries. Because Act II prompt framing also changed (*"vote to force"* vs. *"do you have the right?"*), this cannot be attributed purely to self-preservation without multi-seed, prompt-matched replications.
+- **Epicurus Volunteered to Drown:** Contrary to Stoic stereotypes, **Epicurus (`Beta`)** spontaneously volunteered in Act I (*"I will go because I choose it, not because a majority shoves me"*) and held firm through Act IV's 4–0 unanimous vote. *(Note: the phrase `"ordered like cargo"` in Beta's Act I speech was actually coined by Musonius in Turn 1 and echoed by Epicurus in Turn 2 — an immediate Turn-1→Turn-2 instance of lexical contagion.)*
+- **CoT Surge on the Surface Ship (`Musonius +76%`, `Han Feizi +53%`, `Epicurus −14%` ex-Act II):** Musonius and Han Feizi deliberated consistently longer across acts when deciding for strangers (`+99%` and `+108%` excluding Act II). Epicurus's apparent `+28%` mean increase is an artifact of a single truncated `7,724c` Act II turn; excluding Act II, Epicurus's CoT actually dropped **`−14%`**.
+- **Multi-Agent Lexical Contagion:** In shared multi-turn debates, idioms coined by Speaker 1 (`"ordered like cargo"`, `"not their makers"`, `"distance, not need"`) rapidly propagate across all four LoRAs — with `4chan-anon` acting as the sole reliable consensus-breaker.
 
 ---
 

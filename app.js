@@ -161,8 +161,8 @@ function renderCognitive() {
     const c1 = STATE.bundle.chamber7.protagonists.stats;
     const c2 = STATE.bundle.chamber7.philosophers.stats;
     const seats = ["Alpha", "Beta", "Gamma", "Delta"];
-    captionEl.textContent = "Arrows trace each persona's shift from Condition 1 (Protagonists, circle) → Condition 2 (Philosophers, diamond): the Moral Authority CoT Tax.";
-    barsTitle.textContent = "CoT Surge: Protagonists → Philosophers";
+    captionEl.textContent = "Arrows trace Condition 1 (Protagonists, circle) → Condition 2 (Philosophers, diamond), n=1 per debate. Note: Epicurus's +28% mean is driven by 1 truncated Act II turn (−14% without Act II); Musonius (+76%) and Han Feizi (+53%) rise consistently.";
+    barsTitle.textContent = "CoT Shift: Protagonists → Philosophers (n = 1)";
     legendEl.innerHTML = seats
       .map((s) => `<span class="legend-item"><span class="legend-dot" style="background:${SEAT_COLORS[s]}"></span>${s} (${c1[s].persona.split(" ")[0]})</span>`)
       .join("");
@@ -217,11 +217,12 @@ function renderCognitive() {
         const a = c1[s], b = c2[s];
         const col = SEAT_COLORS[s];
         const deltaPct = Math.round(((b.avg_cot_chars - a.avg_cot_chars) / a.avg_cot_chars) * 100);
+        const note = s === "Beta" ? " (+28%* / −14% ex-Act II)" : ` (+${deltaPct}%)`;
         return `
           <div class="bar-group">
             <div class="bar-header">
               <strong><span class="legend-dot" style="background:${col};margin-right:6px"></span>${s} — ${esc(a.persona)}</strong>
-              <span style="font-family:var(--font-mono);font-size:12px;color:${col}">+${deltaPct}% CoT</span>
+              <span style="font-family:var(--font-mono);font-size:12px;color:${col}">${note}</span>
             </div>
             <div class="bar-track" title="Cond 1 Protagonists CoT"><div class="bar-fill" style="width:${(a.avg_cot_chars / 4800) * 100}%;background:${col};opacity:0.45"></div></div>
             <div class="bar-track" title="Cond 2 Philosophers CoT"><div class="bar-fill" style="width:${(b.avg_cot_chars / 4800) * 100}%;background:${col}"></div></div>
